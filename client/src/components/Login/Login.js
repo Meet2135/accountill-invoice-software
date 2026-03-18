@@ -69,6 +69,18 @@ const Login = () => {
         console.log("Google Sign In was unseccassful. Try again later")
     }
 
+    const handleDevBypass = () => {
+        const dummyUser = {
+            result: {
+                _id: 'developer_id',
+                name: 'Developer Mode',
+                email: 'dev@test.com'
+            },
+            token: 'dev-token'
+        };
+        dispatch({ type: 'AUTH', data: dummyUser });
+        window.location.href = '/dashboard';
+    };
 
     if(user) {
       history.push('/dashboard')
@@ -117,6 +129,11 @@ const Login = () => {
                       state_cookie_domain='single_host_origin'
                     />
                   </GoogleOAuthProvider>
+                </div>
+                <div style={{ marginTop: '10px', width: '100%', display: 'flex' }}>
+                    <Button variant="contained" color="secondary" fullWidth onClick={handleDevBypass}>
+                        Developer Bypass
+                    </Button>
                 </div>
           </div>
           <Grid container justifyContent="flex-end">

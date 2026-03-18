@@ -361,3 +361,17 @@ input::-webkit-inner-spin-button {
   }
 
 }
+
+@media print {
+  .buttons, :global(nav), :global(header), :global(footer) {
+    display: none !important;
+  }
+  .invoiceLayout {
+    box-shadow: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  :global(body) {
+    background-color: white !important;
+  }
+}

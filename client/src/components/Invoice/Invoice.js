@@ -95,7 +95,10 @@ const Invoice = () => {
         //Get total count of invoice from the server and increment by one to serialized numbering of invoice
         setInvoiceData({...invoiceData, invoiceNumber: (Number(response.data) + 1).toString().padStart(3, '0')})
         } catch (error) {
-          console.error(error);
+          // Graceful fallback for Mock Mode / Serverless
+          const mockStore = JSON.parse(localStorage.getItem('mockStore'));
+          const count = mockStore?.invoices ? mockStore.invoices.length : 0;
+          setInvoiceData({...invoiceData, invoiceNumber: (count + 1).toString().padStart(3, '0')});
         }
       }
       
@@ -289,7 +292,8 @@ const Invoice = () => {
                             backgroundColor: '#f4f4f4',
                             outline: '0px solid transparent'
                         }} 
-                            contenteditable="true"
+                            contentEditable={true}
+                            suppressContentEditableWarning={true}
                             onInput={e => setInvoiceData({
                             ...invoiceData, invoiceNumber: e.currentTarget.textContent})
                             }
@@ -298,7 +302,7 @@ const Invoice = () => {
                             color: 'black',
                             padding: '15px',
                         }} 
-                            contenteditable="false"> {invoiceData.invoiceNumber}</span>
+                            contentEditable={false} suppressContentEditableWarning={true}> {invoiceData.invoiceNumber}</span>
                         <br/>
                         </div>
                     </Grid>

@@ -62,8 +62,12 @@ const Header = () => {
         // setUser(JSON.parse(localStorage.getItem('profile')))
         //If token expires, logout the user
         if(token) {
-            const decodedToken = decode(token)
-            if(decodedToken.exp * 1000 < new Date().getTime()) logout()
+            try {
+                const decodedToken = decode(token)
+                if(decodedToken.exp * 1000 < new Date().getTime()) logout()
+            } catch (error) {
+                // Ignore decoding errors for dummy developer tokens
+            }
         }
         // eslint-disable-next-line
     }, [location, user]) //when location changes, set the user
